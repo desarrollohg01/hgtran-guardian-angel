@@ -1,4 +1,8 @@
-<h1 align="center">hga — HGTran Guardian Angel</h1>
+<p align="center">
+  <img width="900" alt="HGA — Hg Guardian Angel" src="docs/assets/brand/hga-banner.png" />
+</p>
+
+<h1 align="center">hga — Hg Guardian Angel</h1>
 
 <p align="center">
   <strong>Provider-agnostic code review using AI</strong><br>
