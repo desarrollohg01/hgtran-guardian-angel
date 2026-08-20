@@ -1,6 +1,4 @@
-<p align="center">
-  <img width="1024" height="408" alt="image" src="https://github.com/user-attachments/assets/e534ba1e-0044-45c7-a788-b455733c0052" />
-</p>
+<h1 align="center">hga — HGTran Guardian Angel</h1>
 
 <p align="center">
   <strong>Provider-agnostic code review using AI</strong><br>
@@ -56,25 +54,21 @@ You have coding standards. Your team ignores them. Code reviews catch issues too
 
 ## 📦 Installation
 
-### Homebrew (recommended)
+> **Note**: Homebrew installation is not available yet — it requires an HG-owned tap. Use the manual install below.
+
+### Manual (recommended)
 
 ```bash
-brew install gentleman-programming/tap/hga
-```
-
-### Manual
-
-```bash
-git clone https://github.com/Gentleman-Programming/gentleman-guardian-angel.git
-cd gentleman-guardian-angel
+git clone https://github.com/desarrollohg01/hgtran-guardian-angel.git
+cd hgtran-guardian-angel
 ./install.sh
 ```
 
 ### Windows (Git Bash, PowerShell, cmd.exe)
 
 ```bash
-git clone https://github.com/Gentleman-Programming/gentleman-guardian-angel.git
-cd gentleman-guardian-angel
+git clone https://github.com/desarrollohg01/hgtran-guardian-angel.git
+cd hgtran-guardian-angel
 bash install.sh
 echo 'export PATH="$HOME/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
 ```
