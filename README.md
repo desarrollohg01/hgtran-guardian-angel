@@ -59,7 +59,7 @@ You have coding standards. Your team ignores them. Code reviews catch issues too
 ### Homebrew (recommended)
 
 ```bash
-brew install gentleman-programming/tap/gga
+brew install gentleman-programming/tap/hga
 ```
 
 ### Manual
@@ -79,13 +79,13 @@ bash install.sh
 echo 'export PATH="$HOME/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
 ```
 
-On Windows, the installer also creates `~/bin/gga.bat` so `gga` can be called from `cmd.exe` and PowerShell. Add `%USERPROFILE%\bin` to your Windows user `PATH` for those shells; `.bashrc` only affects Git Bash.
+On Windows, the installer also creates `~/bin/hga.bat` so `hga` can be called from `cmd.exe` and PowerShell. Add `%USERPROFILE%\bin` to your Windows user `PATH` for those shells; `.bashrc` only affects Git Bash.
 
 > **WSL** is also fully supported — no special configuration needed.
 
 ### Oh My Zsh users
 
-If you use [Oh My Zsh](https://ohmyz.sh/) with the `git` plugin enabled (the default), the alias `gga` will conflict with this CLI. You'll see:
+If you use [Oh My Zsh](https://ohmyz.sh/) with the `git` plugin enabled (the default), the alias `hga` will conflict with this CLI. You'll see:
 
 ```
 git: 'gui' is not a git command. See 'git --help'.
@@ -94,7 +94,7 @@ git: 'gui' is not a git command. See 'git --help'.
 **Fix:** Add this line to your `~/.zshrc` after the Oh My Zsh source line:
 
 ```bash
-unalias gga 2>/dev/null
+unalias hga 2>/dev/null
 ```
 
 Then run `source ~/.zshrc` or open a new terminal.
@@ -105,9 +105,9 @@ Then run `source ~/.zshrc` or open a new terminal.
 
 ```bash
 cd ~/your-project
-gga init                # Create .gga config
-gga install             # Install git hook
-# Edit .gga to set your PROVIDER
+hga init                # Create .hga config
+hga install             # Install git hook
+# Edit .hga to set your PROVIDER
 # Create AGENTS.md with your coding standards
 # Done — every commit gets reviewed 🎉
 ```
@@ -138,17 +138,17 @@ gga install             # Install git hook
 
 | Command | Description |
 |---------|------------|
-| `gga init` | Create sample `.gga` config |
-| `gga install` | Install pre-commit hook |
-| `gga install --commit-msg` | Install commit-msg hook |
-| `gga uninstall` | Remove hooks |
-| `gga run` | Review staged files |
-| `gga run --ci` | Review last commit (CI/CD) |
-| `gga run --pr-mode` | Review full PR changes |
-| `gga run --no-cache` | Review ignoring cache |
-| `gga config` | Show configuration |
-| `gga cache status` | Show cache info |
-| `gga version` | Show version |
+| `hga init` | Create sample `.hga` config |
+| `hga install` | Install pre-commit hook |
+| `hga install --commit-msg` | Install commit-msg hook |
+| `hga uninstall` | Remove hooks |
+| `hga run` | Review staged files |
+| `hga run --ci` | Review last commit (CI/CD) |
+| `hga run --pr-mode` | Review full PR changes |
+| `hga run --no-cache` | Review ignoring cache |
+| `hga config` | Show configuration |
+| `hga cache status` | Show cache info |
+| `hga version` | Show version |
 
 > 📖 See [docs/commands.md](docs/commands.md) for detailed usage.
 
@@ -158,7 +158,7 @@ gga install             # Install git hook
 
 | Topic | Description |
 |-------|------------|
-| [Configuration](docs/configuration.md) | `.gga` config file, options, hierarchy, env overrides |
+| [Configuration](docs/configuration.md) | `.hga` config file, options, hierarchy, env overrides |
 | [Rules File](docs/rules-file.md) | Writing effective `AGENTS.md`, best practices, skill-based approach |
 | [Providers](docs/providers.md) | Detailed setup for each AI provider |
 | [Commands](docs/commands.md) | Full command reference with examples |

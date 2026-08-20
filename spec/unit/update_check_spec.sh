@@ -12,7 +12,7 @@ Describe 'check_update()'
   BeforeEach 'setup'
 
   # Source check_update from the main script
-  Include "$PROJECT_ROOT/bin/gga"
+  Include "$PROJECT_ROOT/bin/hga"
 
   Describe 'when a newer version is available'
     mock_curl() {
@@ -27,7 +27,7 @@ Describe 'check_update()'
       The output should include "Update available"
       The output should include "v1.0.0"
       The output should include "v2.8.0"
-      The output should include "brew update && brew upgrade gga"
+      The output should include "brew update && brew upgrade hga"
     End
 
     It 'shows update notification for minor bump'

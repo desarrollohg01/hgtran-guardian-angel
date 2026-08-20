@@ -37,7 +37,7 @@ Full version history for Gentleman Guardian Angel.
 - ✅ **fix(timeout)**: Provider timeout cleanup now terminates child processes that survive `TERM`
 - ✅ **fix(windows)**: Improved Windows/Git Bash reliability
   - Normalize Windows-style `APPDATA`, `XDG_CONFIG_HOME`, and `LOCALAPPDATA` paths with `cygpath` when available
-  - Load CRLF and UTF-8 BOM `.gga` config files without modifying user files
+  - Load CRLF and UTF-8 BOM `.hga` config files without modifying user files
   - Add installed-library fallback for stale or mixed Windows/WSL `LIB_DIR` paths
   - Fix literal ANSI escape rendering in help output
 - ✅ **fix(run)**: Hardened Codex final-message output and STATUS parsing from previous provider work
@@ -107,14 +107,14 @@ Full version history for Gentleman Guardian Angel.
 ## v2.6.0
 
 - ✅ **feat**: Commit message validation support (PR #17, based on #11 by @ramarivera)
-  - `gga install --commit-msg` installs commit-msg hook instead of pre-commit
+  - `hga install --commit-msg` installs commit-msg hook instead of pre-commit
   - Commit message is automatically included in AI review when available
   - No config needed - behavior is automatic based on context
 - ✅ **fix**: Read from staging area (`git show :file`) to prevent index corruption (#15, #16)
   - Fixes race conditions when files are modified after staging
   - Works correctly with lint-staged, prettier, and other tools
 - ✅ **feat**: Signal handling for graceful cleanup on interruption
-- ✅ `gga uninstall` now handles both pre-commit and commit-msg hooks
+- ✅ `hga uninstall` now handles both pre-commit and commit-msg hooks
 - ✅ **147 tests** (17 new for commit-msg and staging area fixes)
 
 ---
@@ -172,7 +172,7 @@ Full version history for Gentleman Guardian Angel.
 ## v2.1.0
 
 - ✅ Smart caching system - skip unchanged files
-- ✅ Auto-invalidation when AGENTS.md or .gga changes
+- ✅ Auto-invalidation when AGENTS.md or .hga changes
 - ✅ Cache commands: `status`, `clear`, `clear-all`
 - ✅ `--no-cache` flag to bypass caching
 
@@ -180,7 +180,7 @@ Full version history for Gentleman Guardian Angel.
 
 ## v2.0.0
 
-- ✅ Renamed to Gentleman Guardian Angel (gga)
+- ✅ Renamed to Gentleman Guardian Angel (hga)
 - ✅ Auto-migration from legacy `ai-code-review` hooks
 - ✅ Homebrew tap distribution
 

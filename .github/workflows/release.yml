@@ -51,7 +51,7 @@ jobs:
           SHA256=$(curl -sL "$TAR_URL" | shasum -a 256 | awk '{print $1}')
 
           # Generate new formula
-          cat > /tmp/gga.rb << FORMULA
+          cat > /tmp/hga.rb << FORMULA
           class Gga < Formula
             desc "Gentleman Guardian Angel - Provider-agnostic code review using AI (Claude, Gemini, Codex, OpenCode, Ollama)"
             homepage "https://github.com/Gentleman-Programming/gentleman-guardian-angel"
@@ -62,7 +62,7 @@ jobs:
 
             def install
               # Install main script
-              bin.install "bin/gga"
+              bin.install "bin/hga"
 
               # Install library files
               (libexec/"lib").install "lib/providers.sh"
@@ -70,29 +70,29 @@ jobs:
               (libexec/"lib").install "lib/pr_mode.sh"
 
               # Inject release version (default is "dev" for local/source builds)
-              inreplace bin/"gga",
+              inreplace bin/"hga",
                 /VERSION=.*\{GGA_VERSION:-dev\}.*/,
                 "VERSION=\"#{version}\""
 
               # Update only the top-level LIB_DIR assignment in the installed script.
               # Do not match the runtime resolver assignment inside the guarded if statement.
-              inreplace bin/"gga",
+              inreplace bin/"hga",
                 /^LIB_DIR=.*/,
                 "LIB_DIR=\"#{libexec}/lib\""
             end
 
             test do
-              assert_match "gga v#{version}", shell_output("#{bin}/gga version")
+              assert_match "hga v#{version}", shell_output("#{bin}/hga version")
             end
           end
           FORMULA
 
           # Remove leading whitespace from heredoc
-          sed -i 's/^          //' /tmp/gga.rb
+          sed -i 's/^          //' /tmp/hga.rb
 
           # Guard against broad LIB_DIR rewrites that corrupt the runtime resolver if statement.
-          grep -F '/^LIB_DIR=.*/' /tmp/gga.rb
-          if grep -F '/LIB_DIR=.*/' /tmp/gga.rb; then
+          grep -F '/^LIB_DIR=.*/' /tmp/hga.rb
+          if grep -F '/LIB_DIR=.*/' /tmp/hga.rb; then
             echo "Formula LIB_DIR rewrite must be anchored with ^LIB_DIR=" >&2
             exit 1
           fi
@@ -101,9 +101,9 @@ jobs:
           cd /tmp
           git clone "https://x-access-token:${HOMEBREW_TAP_TOKEN}@github.com/Gentleman-Programming/homebrew-tap.git"
           cd homebrew-tap
-          cp /tmp/gga.rb Formula/gga.rb
+          cp /tmp/hga.rb Formula/hga.rb
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add Formula/gga.rb
-          git commit -m "gga: update to ${VERSION}"
+          git add Formula/hga.rb
+          git commit -m "hga: update to ${VERSION}"
           git push

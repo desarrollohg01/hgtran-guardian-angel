@@ -3,7 +3,7 @@
 # ============================================================================
 # Gentleman Guardian Angel - Installer
 # ============================================================================
-# Installs the gga CLI tool to your system
+# Installs the hga CLI tool to your system
 # ============================================================================
 
 set -e
@@ -74,41 +74,41 @@ if [[ ! -w "$INSTALL_DIR" ]]; then
 fi
 
 # Check if already installed
-if [[ -f "$INSTALL_DIR/gga" ]]; then
+if [[ -f "$INSTALL_DIR/hga" ]]; then
     if [[ -t 0 ]]; then
-        echo -e "${YELLOW}⚠️  gga is already installed${NC}"
+        echo -e "${YELLOW}⚠️  hga is already installed${NC}"
         read -p "Reinstall? (y/N): " confirm
         if [[ "$confirm" != "y" && "$confirm" != "Y" ]]; then
             echo "Aborted."
             exit 0
         fi
     else
-        echo -e "${YELLOW}⚠️  gga is already installed, reinstalling...${NC}"
+        echo -e "${YELLOW}⚠️  hga is already installed, reinstalling...${NC}"
     fi
 fi
 
 # Create lib directory
 if [[ "$GGA_OS" == "windows" ]]; then
-    LIB_INSTALL_DIR="$HOME/bin/lib/gga"
+    LIB_INSTALL_DIR="$HOME/bin/lib/hga"
 else
-    LIB_INSTALL_DIR="$HOME/.local/share/gga/lib"
+    LIB_INSTALL_DIR="$HOME/.local/share/hga/lib"
 fi
 mkdir -p "$LIB_INSTALL_DIR"
 
 # Copy files
-cp "$SCRIPT_DIR/bin/gga" "$INSTALL_DIR/gga"
+cp "$SCRIPT_DIR/bin/hga" "$INSTALL_DIR/hga"
 cp "$SCRIPT_DIR/lib/providers.sh" "$LIB_INSTALL_DIR/providers.sh"
 cp "$SCRIPT_DIR/lib/cache.sh" "$LIB_INSTALL_DIR/cache.sh"
 cp "$SCRIPT_DIR/lib/pr_mode.sh" "$LIB_INSTALL_DIR/pr_mode.sh"
 
 if [[ "$GGA_OS" == "windows" ]]; then
-  cat > "$INSTALL_DIR/gga.bat" <<'EOF'
+  cat > "$INSTALL_DIR/hga.bat" <<'EOF'
 @echo off
 setlocal
 
 for /f "delims=" %%i in ('where git 2^>nul') do set "GIT_CMD=%%i" & goto :found_git
 
-echo Git not found on PATH. Install Git for Windows to use gga from cmd.exe.
+echo Git not found on PATH. Install Git for Windows to use hga from cmd.exe.
 exit /b 1
 
 :found_git
@@ -125,7 +125,7 @@ if not exist "%BASH_EXE%" (
   exit /b 1
 )
 
-"%BASH_EXE%" "%~dp0gga" %*
+"%BASH_EXE%" "%~dp0hga" %*
 exit /b %ERRORLEVEL%
 EOF
 fi
@@ -134,18 +134,18 @@ fi
 GIT_VERSION=$(cd "$SCRIPT_DIR" && git describe --tags --abbrev=0 2>/dev/null || true)
 GIT_VERSION="${GIT_VERSION#v}"  # Strip leading 'v'
 if [[ -n "$GIT_VERSION" ]]; then
-  sed_in_place "s|VERSION=\"\${GGA_VERSION:-dev}\"|VERSION=\"$GIT_VERSION\"|" "$INSTALL_DIR/gga"
+  sed_in_place "s|VERSION=\"\${GGA_VERSION:-dev}\"|VERSION=\"$GIT_VERSION\"|" "$INSTALL_DIR/hga"
 fi
 
 # Update LIB_DIR path in installed script
-sed_in_place "s|^LIB_DIR=.*|LIB_DIR=\"$LIB_INSTALL_DIR\"|" "$INSTALL_DIR/gga"
+sed_in_place "s|^LIB_DIR=.*|LIB_DIR=\"$LIB_INSTALL_DIR\"|" "$INSTALL_DIR/hga"
 
 # Make executable
-chmod +x "$INSTALL_DIR/gga"
+chmod +x "$INSTALL_DIR/hga"
 chmod +x "$LIB_INSTALL_DIR/providers.sh"
 chmod +x "$LIB_INSTALL_DIR/cache.sh"
 
-echo -e "${GREEN}✅ Installed gga to $INSTALL_DIR${NC}"
+echo -e "${GREEN}✅ Installed hga to $INSTALL_DIR${NC}"
 echo ""
 
 # Check if install dir is in PATH
@@ -174,12 +174,12 @@ echo "  1. Navigate to your project:"
 echo "     cd /path/to/your/project"
 echo ""
 echo "  2. Initialize config:"
-echo "     gga init"
+echo "     hga init"
 echo ""
 echo "  3. Create your AGENTS.md with coding standards"
 echo ""
 echo "  4. Install the git hook:"
-echo "     gga install"
+echo "     hga install"
 echo ""
 echo "  5. You're ready! The hook will run on each commit."
 echo ""

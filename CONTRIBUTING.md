@@ -76,7 +76,7 @@ Two sets of checks run automatically on every PR:
 
 | Check | Command |
 |-------|---------|
-| Lint | ShellCheck on `bin/gga` and `lib/*.sh` |
+| Lint | ShellCheck on `bin/hga` and `lib/*.sh` |
 | Unit Tests | `shellspec spec/unit` |
 | Integration Tests | `shellspec spec/integration/commands_spec.sh` |
 

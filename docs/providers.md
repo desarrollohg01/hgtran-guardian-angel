@@ -194,7 +194,7 @@ brew install gh
 gh auth login
 
 # 3. Configure GGA
-echo 'PROVIDER="github:gpt-4o"' > .gga
+echo 'PROVIDER="github:gpt-4o"' > .hga
 
 # Available models: https://github.com/marketplace/models
 ```

@@ -1,4 +1,4 @@
-# Skill: gga-commit-hygiene
+# Skill: hga-commit-hygiene
 
 ## Purpose
 Enforce conventional commits and a clean, readable history for GGA.
@@ -39,9 +39,9 @@ Validated by regex:
 | providers | `lib/providers.sh`, any AI provider integration |
 | hooks | Hook system, marker injection, pre-commit logic |
 | cache | `lib/cache.sh`, hash logic |
-| cli | `bin/gga` flags, argument parsing, output |
+| cli | `bin/hga` flags, argument parsing, output |
 | ci | GitHub Actions workflows |
-| config | `.gga` config file parsing |
+| config | `.hga` config file parsing |
 | install | `install.sh`, `uninstall.sh` |
 
 ## Critical Rules

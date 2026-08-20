@@ -95,13 +95,13 @@ Describe 'providers.sh ARG_MAX handling'
 
       # Count temp files before
       local before_count
-      before_count=$(ls -1 "${TEMP}/gga_prompt."* 2>/dev/null | wc -l || echo 0)
+      before_count=$(ls -1 "${TEMP}/hga_prompt."* 2>/dev/null | wc -l || echo 0)
 
       When call execute_provider_with_timeout "claude" "test prompt" 300
 
       # Count temp files after
       local after_count
-      after_count=$(ls -1 "${TEMP}/gga_prompt."* 2>/dev/null | wc -l || echo 0)
+      after_count=$(ls -1 "${TEMP}/hga_prompt."* 2>/dev/null | wc -l || echo 0)
 
       # Should be the same (temp file was cleaned up)
       Assert [ "$after_count" -eq "$before_count" ]
@@ -121,13 +121,13 @@ Describe 'providers.sh ARG_MAX handling'
 
       # Count temp files before
       local before_count
-      before_count=$(ls -1 "${TEMP}/gga_prompt."* 2>/dev/null | wc -l || echo 0)
+      before_count=$(ls -1 "${TEMP}/hga_prompt."* 2>/dev/null | wc -l || echo 0)
 
       When call execute_provider_with_timeout "claude" "test prompt" 300
 
       # Count temp files after - should still be cleaned up
       local after_count
-      after_count=$(ls -1 "${TEMP}/gga_prompt."* 2>/dev/null | wc -l || echo 0)
+      after_count=$(ls -1 "${TEMP}/hga_prompt."* 2>/dev/null | wc -l || echo 0)
 
       Assert [ "$after_count" -eq "$before_count" ]
       # Exit code should be propagated
@@ -146,7 +146,7 @@ Describe 'providers.sh ARG_MAX handling'
 
     It 'fails safely when temp file creation fails'
       local original_temp="${TEMP:-}"
-      TEMP="/definitely/missing/gga"
+      TEMP="/definitely/missing/hga"
 
       When call execute_provider_with_timeout "claude" "test prompt" 300
 

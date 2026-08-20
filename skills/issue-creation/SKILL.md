@@ -1,4 +1,4 @@
-# Skill: gga-issue-creation
+# Skill: hga-issue-creation
 
 ## Purpose
 Standardize issue creation following the issue-first workflow for GGA.
@@ -24,7 +24,7 @@ GGA has two templates — NEVER create blank issues (they are disabled):
 
 ## Bug Report Requirements
 Must include:
-- GGA version: `gga version`
+- GGA version: `hga version`
 - Shell (bash version: `bash --version`)
 - OS (macOS/Linux/distro)
 - Provider being used (claude, gemini, codex, ollama)
@@ -35,7 +35,7 @@ Must include:
 Must include:
 - Problem description (what can't you do today?)
 - Proposed solution
-- Affected area: `bin/gga`, `lib/providers.sh`, `lib/cache.sh`, hooks, CI mode, config
+- Affected area: `bin/hga`, `lib/providers.sh`, `lib/cache.sh`, hooks, CI mode, config
 
 ## Issue Lifecycle
 ```
@@ -58,5 +58,5 @@ Never open a PR for an issue without `status:approved`.
 | If... | Then... | Example |
 |-------|---------|---------|
 | Reporting a bug | Use bug report template, include version + provider | Hook marker injection fails on zsh |
-| Requesting a feature | Use feature request template, describe problem first | Can't use gga in Docker without TTY |
+| Requesting a feature | Use feature request template, describe problem first | Can't use hga in Docker without TTY |
 | Unsure which template | Default to feature request | Improvement to existing behavior |

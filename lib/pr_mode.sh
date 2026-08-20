@@ -37,7 +37,7 @@ detect_base_branch() {
   done
 
   echo "Error: Could not detect base branch. No main, master, or develop branch found." >&2
-  echo "Set PR_BASE_BRANCH in your .gga config to specify the base branch." >&2
+  echo "Set PR_BASE_BRANCH in your .hga config to specify the base branch." >&2
   return 1
 }
 

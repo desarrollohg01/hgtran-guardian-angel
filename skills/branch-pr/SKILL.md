@@ -1,4 +1,4 @@
-# Skill: gga-branch-pr
+# Skill: hga-branch-pr
 
 ## Purpose
 Standardize branch creation and PR submission for the GGA project.

@@ -23,7 +23,7 @@ help:
 	@echo "  test-coverage    Run tests with coverage report"
 	@echo "  lint             Run shellcheck linter"
 	@echo "  clean            Clean cache and temp files"
-	@echo "  install          Install gga locally"
+	@echo "  install          Install hga locally"
 	@echo ""
 	@echo "Docker Development (Recommended):"
 	@echo "  docker-build     Build test Docker image"
@@ -67,19 +67,19 @@ test-coverage:
 # Lint shell scripts
 lint:
 	@echo "Linting shell scripts..."
-	shellcheck bin/gga lib/*.sh
+	shellcheck bin/hga lib/*.sh
 	@echo "✅ Linting passed"
 
 # Clean temp files and cache
 clean:
 	@echo "Cleaning..."
 	rm -rf coverage/
-	rm -rf ~/.cache/gga/
+	rm -rf ~/.cache/hga/
 	@echo "✅ Cleaned"
 
 # Install locally
 install:
-	@echo "Installing gga locally..."
+	@echo "Installing hga locally..."
 	./install.sh
 
 # Quick check before commit

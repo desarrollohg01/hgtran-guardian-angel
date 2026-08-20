@@ -351,7 +351,7 @@ execute_codex() {
   # Capture ONLY the final assistant message to avoid transcript noise
   # (instructions can include both STATUS lines and confuse parsers).
   local output_file
-  if ! output_file=$(mktemp "${TEMP:-${TMPDIR:-/tmp}}/gga_codex_last_msg.XXXXXX"); then
+  if ! output_file=$(mktemp "${TEMP:-${TMPDIR:-/tmp}}/hga_codex_last_msg.XXXXXX"); then
     echo "Error: Failed to create temporary Codex output file" >&2
     return 1
   fi
@@ -863,7 +863,7 @@ print(payload)
   fi
 
   local curl_config_file
-  if ! curl_config_file=$(mktemp "${TEMP:-${TMPDIR:-/tmp}}/gga_minimax_curl.XXXXXX"); then
+  if ! curl_config_file=$(mktemp "${TEMP:-${TMPDIR:-/tmp}}/hga_minimax_curl.XXXXXX"); then
     echo "Error: Failed to create temporary MiniMax curl config" >&2
     return 1
   fi
@@ -1055,9 +1055,9 @@ execute_with_timeout() {
   shift 2
 
   local output_file
-  output_file=$(mktemp "${TEMP:-${TMPDIR:-/tmp}}/gga_timeout_out.XXXXXX")
+  output_file=$(mktemp "${TEMP:-${TMPDIR:-/tmp}}/hga_timeout_out.XXXXXX")
   local exit_code_file
-  exit_code_file=$(mktemp "${TEMP:-${TMPDIR:-/tmp}}/gga_timeout_ec.XXXXXX")
+  exit_code_file=$(mktemp "${TEMP:-${TMPDIR:-/tmp}}/hga_timeout_ec.XXXXXX")
 
   # Determine if we can use fancy spinner (TTY mode)
   local use_spinner=false
@@ -1115,7 +1115,7 @@ execute_with_timeout() {
       echo "  - Provider API issues or rate limiting" >&2
       echo "" >&2
       echo "Solutions:" >&2
-      echo "  - Increase TIMEOUT in .gga config (current: ${timeout_seconds}s)" >&2
+      echo "  - Increase TIMEOUT in .hga config (current: ${timeout_seconds}s)" >&2
       echo "  - Review fewer files at once" >&2
       echo "  - Check provider status/logs" >&2
 
@@ -1191,7 +1191,7 @@ execute_provider_with_timeout() {
       # Only CLI providers are handled here. API-based providers keep their
       # existing execution path and should be fixed separately if needed.
       local prompt_file
-      if ! prompt_file=$(mktemp "${TEMP:-${TMPDIR:-/tmp}}/gga_prompt.XXXXXX"); then
+      if ! prompt_file=$(mktemp "${TEMP:-${TMPDIR:-/tmp}}/hga_prompt.XXXXXX"); then
         echo "Error: Failed to create temporary prompt file" >&2
         return 1
       fi
@@ -1225,7 +1225,7 @@ execute_provider_with_timeout() {
           # Capture only the final assistant message while still feeding the
           # large prompt through stdin, not argv.
           local codex_output_file
-          if ! codex_output_file=$(mktemp "${TEMP:-${TMPDIR:-/tmp}}/gga_codex_last_msg.XXXXXX"); then
+          if ! codex_output_file=$(mktemp "${TEMP:-${TMPDIR:-/tmp}}/hga_codex_last_msg.XXXXXX"); then
             echo "Error: Failed to create temporary Codex output file" >&2
             rm -f "$prompt_file"
             trap - RETURN

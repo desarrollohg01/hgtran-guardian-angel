@@ -8,8 +8,8 @@ Describe 'Git hooks install/uninstall'
     git init --quiet
     git config user.email "test@test.com"
     git config user.name "Test User"
-    # Get the path to gga from the spec directory
-    GGA_BIN="$PROJECT_ROOT/bin/gga"
+    # Get the path to hga from the spec directory
+    GGA_BIN="$PROJECT_ROOT/bin/hga"
   }
 
   cleanup() {
@@ -25,7 +25,7 @@ Describe 'Git hooks install/uninstall'
       "$GGA_BIN" install >/dev/null 2>&1
       The path ".git/hooks/pre-commit" should be file
       The contents of file ".git/hooks/pre-commit" should include "# ======== GGA START ========"
-      The contents of file ".git/hooks/pre-commit" should include "gga run || exit 1"
+      The contents of file ".git/hooks/pre-commit" should include "hga run || exit 1"
       The contents of file ".git/hooks/pre-commit" should include "# ======== GGA END ========"
     End
 
@@ -41,7 +41,7 @@ EOF
       
       The contents of file ".git/hooks/pre-commit" should include "existing hook"
       The contents of file ".git/hooks/pre-commit" should include "# ======== GGA START ========"
-      The contents of file ".git/hooks/pre-commit" should include "gga run || exit 1"
+      The contents of file ".git/hooks/pre-commit" should include "hga run || exit 1"
     End
 
     It 'does not duplicate if already installed'
@@ -75,14 +75,14 @@ EOF
       
       # GGA should appear BEFORE the final exit 0
       # Get line numbers
-      gga_line=$(grep -n "GGA START" .git/hooks/pre-commit | cut -d: -f1)
+      hga_line=$(grep -n "GGA START" .git/hooks/pre-commit | cut -d: -f1)
       exit_line=$(grep -n "^exit 0" .git/hooks/pre-commit | tail -1 | cut -d: -f1)
       
       # GGA line should be less than exit line (appears before)
-      The value "$gga_line" should be present
+      The value "$hga_line" should be present
       The value "$exit_line" should be present
       # Assert GGA comes before exit - using test command with assertion
-      Assert [ "$gga_line" -lt "$exit_line" ]
+      Assert [ "$hga_line" -lt "$exit_line" ]
     End
 
     It 'creates commit-msg hook with --commit-msg flag'
@@ -90,11 +90,11 @@ EOF
       The path ".git/hooks/commit-msg" should be file
       The path ".git/hooks/pre-commit" should not be exist
       The contents of file ".git/hooks/commit-msg" should include "# ======== GGA START ========"
-      The contents of file ".git/hooks/commit-msg" should include 'gga run "$1" || exit 1'
+      The contents of file ".git/hooks/commit-msg" should include 'hga run "$1" || exit 1'
       The contents of file ".git/hooks/commit-msg" should include "# ======== GGA END ========"
     End
 
-    It 'commit-msg hook passes commit message file to gga run'
+    It 'commit-msg hook passes commit message file to hga run'
       "$GGA_BIN" install --commit-msg >/dev/null 2>&1
       # The hook should have "$1" to pass the commit message file
       The contents of file ".git/hooks/commit-msg" should include '"$1"'
@@ -102,8 +102,8 @@ EOF
 
     It 'pre-commit hook does NOT have $1 argument'
       "$GGA_BIN" install >/dev/null 2>&1
-      # pre-commit hook should use simple "gga run" without $1
-      The contents of file ".git/hooks/pre-commit" should include "gga run || exit 1"
+      # pre-commit hook should use simple "hga run" without $1
+      The contents of file ".git/hooks/pre-commit" should include "hga run || exit 1"
       The contents of file ".git/hooks/pre-commit" should not include '"$1"'
     End
   End
@@ -130,7 +130,7 @@ EOF
       The path ".git/hooks/pre-commit" should be file
       The contents of file ".git/hooks/pre-commit" should include "existing hook"
       The contents of file ".git/hooks/pre-commit" should not include "GGA START"
-      The contents of file ".git/hooks/pre-commit" should not include "gga run"
+      The contents of file ".git/hooks/pre-commit" should not include "hga run"
     End
 
     It 'handles legacy hooks without markers'
@@ -138,7 +138,7 @@ EOF
       cat > .git/hooks/pre-commit << 'EOF'
 #!/usr/bin/env bash
 # Gentleman Guardian Angel
-gga run || exit 1
+hga run || exit 1
 EOF
       chmod +x .git/hooks/pre-commit
       

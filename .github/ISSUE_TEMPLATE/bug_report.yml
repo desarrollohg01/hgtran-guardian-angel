@@ -27,7 +27,7 @@ body:
     attributes:
       label: Bug Description
       description: A clear and concise description of what the bug is.
-      placeholder: "When I run `gga run`, it..."
+      placeholder: "When I run `hga run`, it..."
     validations:
       required: true
 
@@ -37,7 +37,7 @@ body:
       label: Steps to Reproduce
       description: Exact steps to reproduce the behavior.
       placeholder: |
-        1. Run `gga install` in a repo
+        1. Run `hga install` in a repo
         2. Stage a file with `git add file.sh`
         3. Run `git commit -m "test"`
         4. See error: ...
@@ -84,10 +84,10 @@ body:
       required: true
 
   - type: input
-    id: gga_version
+    id: hga_version
     attributes:
       label: GGA Version
-      description: Run `gga version` and paste the output here.
+      description: Run `hga version` and paste the output here.
       placeholder: "e.g. 2.4.0"
     validations:
       required: true

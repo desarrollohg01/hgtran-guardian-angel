@@ -6,7 +6,7 @@ Complete reference for configuring Gentleman Guardian Angel.
 
 ---
 
-## Config File: `.gga`
+## Config File: `.hga`
 
 Create this file in your project root:
 
@@ -58,8 +58,8 @@ TIMEOUT="300"
 ## Config Hierarchy (Priority Order)
 
 1. **Environment variable** `GGA_PROVIDER`, `GGA_TIMEOUT` (highest priority)
-2. **Project config** `.gga` (in project root)
-3. **Global config** `~/.config/gga/config` (lowest priority)
+2. **Project config** `.hga` (in project root)
+3. **Global config** `~/.config/hga/config` (lowest priority)
 
 ---
 
@@ -67,11 +67,11 @@ TIMEOUT="300"
 
 ```bash
 # Override provider for a single run
-GGA_PROVIDER="gemini" gga run
+GGA_PROVIDER="gemini" hga run
 
 # Or export for the session
 export GGA_PROVIDER="ollama:llama3.2"
 
 # Override timeout for a single run
-GGA_TIMEOUT=600 gga run
+GGA_TIMEOUT=600 hga run
 ```

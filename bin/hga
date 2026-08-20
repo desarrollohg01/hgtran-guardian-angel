@@ -18,8 +18,8 @@ resolve_lib_dir() {
   local candidate
   local -a candidates=(
     "$configured_lib_dir"
-    "$SCRIPT_DIR/lib/gga"
-    "$(dirname "$SCRIPT_DIR")/lib/gga"
+    "$SCRIPT_DIR/lib/hga"
+    "$(dirname "$SCRIPT_DIR")/lib/hga"
     "$(dirname "$SCRIPT_DIR")/lib"
   )
 
@@ -117,11 +117,11 @@ normalize_bash_path() {
 
 get_global_config_path() {
   if [[ -n "${APPDATA:-}" ]]; then
-    printf '%s\n' "$(normalize_bash_path "$APPDATA")/gga/config"
+    printf '%s\n' "$(normalize_bash_path "$APPDATA")/hga/config"
   elif [[ -n "${XDG_CONFIG_HOME:-}" ]]; then
-    printf '%s\n' "$(normalize_bash_path "$XDG_CONFIG_HOME")/gga/config"
+    printf '%s\n' "$(normalize_bash_path "$XDG_CONFIG_HOME")/hga/config"
   else
-    printf '%s\n' "$HOME/.config/gga/config"
+    printf '%s\n' "$HOME/.config/hga/config"
   fi
 }
 
@@ -158,7 +158,7 @@ check_update() {
     local c="${current_parts[$i]:-0}"
     if (( l > c )); then
       echo -e "${YELLOW}  Update available: v${current} → v${latest}${NC}"
-      echo -e "${YELLOW}  brew update && brew upgrade gga${NC}"
+      echo -e "${YELLOW}  brew update && brew upgrade hga${NC}"
       return 0
     elif (( l < c )); then
       return 0
@@ -179,7 +179,7 @@ print_banner() {
 print_help() {
   print_banner
   echo -e "${BOLD}USAGE:${NC}"
-  echo "  gga <command> [options]"
+  echo "  hga <command> [options]"
   echo ""
   echo -e "${BOLD}COMMANDS:${NC}"
   echo "  run [--no-cache]  Run code review on staged files"
@@ -188,7 +188,7 @@ print_help() {
   echo "                    Install git commit-msg hook (for commit message validation)"
   echo "  uninstall         Remove git hooks from current repo"
   echo "  config            Show current configuration"
-  echo "  init              Create a sample .gga config file"
+  echo "  init              Create a sample .hga config file"
   echo "  cache clear       Clear cache for current project"
   echo "  cache clear-all   Clear all cached data"
   echo "  cache status      Show cache status"
@@ -204,8 +204,8 @@ print_help() {
   echo "  --diff-only       With --pr-mode: send only diffs (faster, cheaper)"
   echo ""
   echo -e "${BOLD}CONFIGURATION:${NC}"
-  echo -e "  Create a ${CYAN}.gga${NC} file in your project root or"
-  echo -e "  ${CYAN}~/.config/gga/config${NC} for global settings."
+  echo -e "  Create a ${CYAN}.hga${NC} file in your project root or"
+  echo -e "  ${CYAN}~/.config/hga/config${NC} for global settings."
   echo ""
   echo -e "${BOLD}CONFIG OPTIONS:${NC}"
   echo "  PROVIDER           AI provider to use (required)"
@@ -222,15 +222,15 @@ print_help() {
   echo "  OPENCODE_AGENT     OpenCode agent profile (default: unset)"
   echo ""
   echo -e "${BOLD}EXAMPLES:${NC}"
-  echo "  gga init               # Create sample config"
-  echo "  gga install            # Install pre-commit hook (default)"
-  echo "  gga install --commit-msg  # Install commit-msg hook"
-  echo "  gga run                # Run review (with cache)"
-  echo "  gga run --no-cache     # Run review (ignore cache)"
-  echo "  gga run --ci           # Run review in CI (last commit)"
-  echo "  gga run --pr-mode      # Review full PR changes"
-  echo "  gga run --pr-mode --diff-only  # Review PR diffs only"
-  echo "  gga cache status       # Show cache info"
+  echo "  hga init               # Create sample config"
+  echo "  hga install            # Install pre-commit hook (default)"
+  echo "  hga install --commit-msg  # Install commit-msg hook"
+  echo "  hga run                # Run review (with cache)"
+  echo "  hga run --no-cache     # Run review (ignore cache)"
+  echo "  hga run --ci           # Run review in CI (last commit)"
+  echo "  hga run --pr-mode      # Review full PR changes"
+  echo "  hga run --pr-mode --diff-only  # Review PR diffs only"
+  echo "  hga cache status       # Show cache info"
   echo ""
   echo -e "${BOLD}ENVIRONMENT VARIABLES:${NC}"
   echo "  GGA_PROVIDER          Override provider from config"
@@ -241,7 +241,7 @@ print_help() {
 }
 
 print_version() {
-  echo "gga v${VERSION}"
+  echo "hga v${VERSION}"
   check_update
 }
 
@@ -269,7 +269,7 @@ sanitize_config_file() {
   local config_file="$1"
 
   # Strip UTF-8 BOM from the first line and CR from CRLF files before sourcing.
-  # This keeps Windows-edited .gga files readable without modifying user files.
+  # This keeps Windows-edited .hga files readable without modifying user files.
   sed $'1s/^\xef\xbb\xbf//' "$config_file" | tr -d '\r'
 }
 
@@ -293,7 +293,7 @@ load_config() {
   fi
 
   # Load project config (overrides global)
-  PROJECT_CONFIG=".gga"
+  PROJECT_CONFIG=".hga"
   if [[ -f "$PROJECT_CONFIG" ]]; then
     # shellcheck source=/dev/null
     source <(sanitize_config_file "$PROJECT_CONFIG")
@@ -327,7 +327,7 @@ cmd_config() {
   
   # Check config sources (platform-aware path)
   GLOBAL_CONFIG=$(get_global_config_path)
-  PROJECT_CONFIG=".gga"
+  PROJECT_CONFIG=".hga"
   
   echo -e "${BOLD}Config Files:${NC}"
   if [[ -f "$GLOBAL_CONFIG" ]]; then
@@ -387,7 +387,7 @@ cmd_config() {
 cmd_init() {
   print_banner
   
-  PROJECT_CONFIG=".gga"
+  PROJECT_CONFIG=".hga"
   
   if [[ -f "$PROJECT_CONFIG" ]]; then
     log_warning "Config file already exists: $PROJECT_CONFIG"
@@ -400,7 +400,7 @@ cmd_init() {
 
   cat > "$PROJECT_CONFIG" << 'EOF'
 # Gentleman Guardian Angel Configuration
-# https://github.com/your-org/gga
+# https://github.com/your-org/hga
 
 # AI Provider (required)
 # Options: claude, gemini, codex, opencode, cursor[:model], kilo[:model], kiro, ollama:<model>, lmstudio[:model], github:<model>, minimax[:model]
@@ -471,7 +471,7 @@ EOF
   log_info "Next steps:"
   echo "  1. Edit $PROJECT_CONFIG to set your preferred provider"
   echo "  2. Create $DEFAULT_RULES_FILE with your coding standards"
-  echo "  3. Run: gga install"
+  echo "  3. Run: hga install"
   echo ""
 }
 
@@ -509,29 +509,29 @@ cmd_install() {
   # Ensure hooks directory exists (may not exist in fresh repos)
   mkdir -p "$HOOKS_DIR"
 
-  # Determine the gga run command based on hook type
+  # Determine the hga run command based on hook type
   # commit-msg hook receives the commit message file as $1, which GGA uses automatically
-  local gga_run_cmd
+  local hga_run_cmd
   if [[ "$hook_type" == "commit-msg" ]]; then
     # shellcheck disable=SC2016 # We intentionally use single quotes - $1 expands when hook runs, not now
-    gga_run_cmd='gga run "$1" || exit 1'
+    hga_run_cmd='hga run "$1" || exit 1'
   else
-    gga_run_cmd='gga run || exit 1'
+    hga_run_cmd='hga run || exit 1'
   fi
 
   # Check if hook already exists
   if [[ -f "$HOOK_PATH" ]]; then
     # Check for legacy ai-code-review and migrate
     if grep -q "ai-code-review" "$HOOK_PATH"; then
-      log_warning "Found legacy 'ai-code-review' in hook, migrating to 'gga'..."
+      log_warning "Found legacy 'ai-code-review' in hook, migrating to 'hga'..."
       if [[ "$GGA_OS" == "macos" ]]; then
-        sed -i '' 's/ai-code-review/gga/g' "$HOOK_PATH"
+        sed -i '' 's/ai-code-review/hga/g' "$HOOK_PATH"
         sed -i '' 's/AI Code Review/Gentleman Guardian Angel/g' "$HOOK_PATH"
       else
-        sed -i 's/ai-code-review/gga/g' "$HOOK_PATH"
+        sed -i 's/ai-code-review/hga/g' "$HOOK_PATH"
         sed -i 's/AI Code Review/Gentleman Guardian Angel/g' "$HOOK_PATH"
       fi
-      log_success "Migrated hook to use 'gga'"
+      log_success "Migrated hook to use 'hga'"
       exit 0
     fi
 
@@ -545,11 +545,11 @@ cmd_install() {
     log_info "Existing $hook_type hook found, adding GGA..."
     
     # Build the GGA block
-    local gga_block
-    gga_block=$(printf '\n%s\n%s\n%s\n%s' \
+    local hga_block
+    hga_block=$(printf '\n%s\n%s\n%s\n%s' \
       "$GGA_MARKER_START" \
       "# Gentleman Guardian Angel - Code Review" \
-      "$gga_run_cmd" \
+      "$hga_run_cmd" \
       "$GGA_MARKER_END")
     
     # Check if hook ends with 'exit 0' or 'exit' (with optional whitespace)
@@ -565,7 +565,7 @@ cmd_install() {
         temp_file=$(mktemp)
         {
           head -n $((last_exit_line - 1)) "$HOOK_PATH"
-          echo "$gga_block"
+          echo "$hga_block"
           echo ""
           tail -n +"$last_exit_line" "$HOOK_PATH"
         } > "$temp_file"
@@ -578,7 +578,7 @@ cmd_install() {
     fi
     
     # No exit statement found, append to end
-    echo "$gga_block" >> "$HOOK_PATH"
+    echo "$hga_block" >> "$HOOK_PATH"
     log_success "Appended Gentleman Guardian Angel to existing $hook_type hook: $HOOK_PATH"
     echo ""
     exit 0
@@ -590,7 +590,7 @@ cmd_install() {
 
 $GGA_MARKER_START
 # Gentleman Guardian Angel - Code Review
-$gga_run_cmd
+$hga_run_cmd
 $GGA_MARKER_END
 EOF
 
@@ -618,7 +618,7 @@ cmd_uninstall() {
   for hook_type in "pre-commit" "commit-msg"; do
     local hook_path="$HOOKS_DIR/$hook_type"
     
-    if [[ -f "$hook_path" ]] && grep -q "gga" "$hook_path"; then
+    if [[ -f "$hook_path" ]] && grep -q "hga" "$hook_path"; then
       found_any=true
       uninstall_from_hook "$hook_path" "$hook_type"
     fi
@@ -658,7 +658,7 @@ uninstall_from_hook() {
   fi
 
   # Legacy format: check if it's our hook only or mixed
-  if grep -q "^gga run" "$hook_path" && [[ $(wc -l < "$hook_path") -le 6 ]]; then
+  if grep -q "^hga run" "$hook_path" && [[ $(wc -l < "$hook_path") -le 6 ]]; then
     # It's only our hook, remove the file
     rm "$hook_path"
     log_success "Removed $hook_name hook"
@@ -666,10 +666,10 @@ uninstall_from_hook() {
     # Mixed hook, just remove our lines (legacy format)
     if [[ "$GGA_OS" == "macos" ]]; then
       sed -i '' '/# Gentleman Guardian Angel/d' "$hook_path"
-      sed -i '' '/gga run/d' "$hook_path"
+      sed -i '' '/hga run/d' "$hook_path"
     else
       sed -i '/# Gentleman Guardian Angel/d' "$hook_path"
-      sed -i '/gga run/d' "$hook_path"
+      sed -i '/hga run/d' "$hook_path"
     fi
     log_success "Removed Gentleman Guardian Angel from $hook_name hook"
   fi
@@ -708,7 +708,7 @@ cmd_cache() {
         echo -e "  Cache directory: ${CYAN}$cache_dir${NC}"
         
         # Check if cache is valid
-        if is_cache_valid "$RULES_FILE" ".gga"; then
+        if is_cache_valid "$RULES_FILE" ".hga"; then
           echo -e "  Cache validity: ${GREEN}Valid${NC}"
         else
           echo -e "  Cache validity: ${YELLOW}Invalid (rules or config changed)${NC}"
@@ -734,9 +734,9 @@ cmd_cache() {
       log_error "Unknown cache command: $subcommand"
       echo ""
       echo "Available commands:"
-      echo "  gga cache status     - Show cache status"
-      echo "  gga cache clear      - Clear project cache"
-      echo "  gga cache clear-all  - Clear all cache"
+      echo "  hga cache status     - Show cache status"
+      echo "  hga cache clear      - Clear project cache"
+      echo "  hga cache clear-all  - Clear all cache"
       echo ""
       exit 1
       ;;
@@ -788,8 +788,8 @@ cmd_run() {
   if [[ -z "$PROVIDER" ]]; then
     log_error "No provider configured"
     echo ""
-    echo "Configure a provider in .gga or set GGA_PROVIDER"
-    echo "Run 'gga init' to create a config file"
+    echo "Configure a provider in .hga or set GGA_PROVIDER"
+    echo "Run 'hga init' to create a config file"
     echo ""
     exit 1
   fi
@@ -859,7 +859,7 @@ cmd_run() {
     if ! pr_range=$(get_pr_range "${PR_BASE_BRANCH:-}"); then
       log_error "Could not determine PR range"
       echo ""
-      echo "Set PR_BASE_BRANCH in your .gga config to specify the base branch."
+      echo "Set PR_BASE_BRANCH in your .hga config to specify the base branch."
       echo "  Example: PR_BASE_BRANCH=\"main\""
       echo ""
       exit 1
@@ -894,13 +894,13 @@ cmd_run() {
   
   if [[ "$use_cache" == true ]]; then
     # Check if cache is valid, if not invalidate it
-    if ! is_cache_valid "$RULES_FILE" ".gga"; then
+    if ! is_cache_valid "$RULES_FILE" ".hga"; then
       log_info "Cache invalidated (rules or config changed)"
       invalidate_cache
     fi
     
     # Initialize cache
-    init_cache "$RULES_FILE" ".gga" > /dev/null
+    init_cache "$RULES_FILE" ".hga" > /dev/null
     cache_initialized=true
     
     # Filter out cached files
@@ -987,7 +987,7 @@ cmd_run() {
     echo "  - Very large changesets (many files)"
     echo "  - Slow network or API rate limiting"
     echo ""
-    echo "Try: Increase TIMEOUT in .gga config, or review fewer files."
+    echo "Try: Increase TIMEOUT in .hga config, or review fewer files."
     echo ""
     if [[ "$STRICT_MODE" == "true" ]]; then
       exit 1

@@ -1,4 +1,4 @@
-# Skill: gga-shellcheck-standards
+# Skill: hga-shellcheck-standards
 
 ## Purpose
 Maintain shell script quality and portability across all GGA bash scripts.
@@ -13,7 +13,7 @@ When writing or modifying bash scripts in `bin/` or `lib/`.
 make lint
 
 # Direct (matches CI configuration)
-shellcheck -x -e SC1090,SC1091,SC2162,SC2129 bin/gga lib/*.sh
+shellcheck -x -e SC1090,SC1091,SC2162,SC2129 bin/hga lib/*.sh
 ```
 
 All new code must pass `make lint` before pushing.

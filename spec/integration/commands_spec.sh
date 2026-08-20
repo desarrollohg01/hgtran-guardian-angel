@@ -1,53 +1,53 @@
 # shellcheck shell=bash
 
-Describe 'gga commands'
-  # Path to the gga script
-  gga() {
-    "$PROJECT_ROOT/bin/gga" "$@"
+Describe 'hga commands'
+  # Path to the hga script
+  hga() {
+    "$PROJECT_ROOT/bin/hga" "$@"
   }
 
-  Describe 'gga version'
+  Describe 'hga version'
     It 'returns version number'
-      When call gga version
+      When call hga version
       The status should be success
-      The output should include "gga v"
+      The output should include "hga v"
     End
 
     It 'accepts --version flag'
-      When call gga --version
+      When call hga --version
       The status should be success
-      The output should include "gga v"
+      The output should include "hga v"
     End
 
     It 'accepts -v flag'
-      When call gga -v
+      When call hga -v
       The status should be success
-      The output should include "gga v"
+      The output should include "hga v"
     End
   End
 
-  Describe 'gga help'
+  Describe 'hga help'
     It 'shows help message'
-      When call gga help
+      When call hga help
       The status should be success
       The output should include "USAGE"
       The output should include "COMMANDS"
     End
 
     It 'accepts --help flag'
-      When call gga --help
+      When call hga --help
       The status should be success
       The output should include "USAGE"
     End
 
     It 'shows help when no command given'
-      When call gga
+      When call hga
       The status should be success
       The output should include "USAGE"
     End
 
     It 'lists all commands'
-      When call gga help
+      When call hga help
       The output should include "run"
       The output should include "install"
       The output should include "uninstall"
@@ -57,19 +57,19 @@ Describe 'gga commands'
     End
 
     It 'shows --ci option in help'
-      When call gga help
+      When call hga help
       The output should include "--ci"
       The output should include "CI mode"
     End
 
     It 'renders configuration paths without literal ANSI escapes'
-      When call gga help
-      The output should include ".gga"
+      When call hga help
+      The output should include ".hga"
       The output should not include "\\033"
     End
   End
 
-  Describe 'gga init'
+  Describe 'hga init'
     setup() {
       TEMP_DIR=$(mktemp -d)
       cd "$TEMP_DIR"
@@ -83,40 +83,40 @@ Describe 'gga commands'
     BeforeEach 'setup'
     AfterEach 'cleanup'
 
-    It 'creates .gga config file'
-      When call gga init
+    It 'creates .hga config file'
+      When call hga init
       The status should be success
       The output should be present
-      The path ".gga" should be file
+      The path ".hga" should be file
     End
 
     It 'config file contains PROVIDER'
-      gga init > /dev/null
-      The contents of file ".gga" should include "PROVIDER"
+      hga init > /dev/null
+      The contents of file ".hga" should include "PROVIDER"
     End
 
     It 'config file contains FILE_PATTERNS'
-      gga init > /dev/null
-      The contents of file ".gga" should include "FILE_PATTERNS"
+      hga init > /dev/null
+      The contents of file ".hga" should include "FILE_PATTERNS"
     End
 
     It 'config file contains EXCLUDE_PATTERNS'
-      gga init > /dev/null
-      The contents of file ".gga" should include "EXCLUDE_PATTERNS"
+      hga init > /dev/null
+      The contents of file ".hga" should include "EXCLUDE_PATTERNS"
     End
 
     It 'config file contains RULES_FILE'
-      gga init > /dev/null
-      The contents of file ".gga" should include "RULES_FILE"
+      hga init > /dev/null
+      The contents of file ".hga" should include "RULES_FILE"
     End
 
     It 'config file contains STRICT_MODE'
-      gga init > /dev/null
-      The contents of file ".gga" should include "STRICT_MODE"
+      hga init > /dev/null
+      The contents of file ".hga" should include "STRICT_MODE"
     End
   End
 
-  Describe 'gga config'
+  Describe 'hga config'
     setup() {
       TEMP_DIR=$(mktemp -d)
       TEST_HOME=$(mktemp -d)
@@ -167,39 +167,39 @@ Describe 'gga commands'
     AfterEach 'cleanup'
 
     It 'shows configuration'
-      When call gga config
+      When call hga config
       The status should be success
       The output should include "Configuration"
     End
 
     It 'shows provider not configured when no config'
-      When call gga config
+      When call hga config
       The output should include "Not configured"
     End
 
     It 'shows provider when configured'
-      echo 'PROVIDER="claude"' > .gga
-      When call gga config
+      echo 'PROVIDER="claude"' > .hga
+      When call hga config
       The output should include "claude"
     End
 
     It 'loads project config with CRLF line endings'
-      printf 'PROVIDER="claude"\r\nFILE_PATTERNS="*.sh"\r\n' > .gga
-      When call gga config
+      printf 'PROVIDER="claude"\r\nFILE_PATTERNS="*.sh"\r\n' > .hga
+      When call hga config
       The status should be success
       The output should include "claude"
       The output should include "*.sh"
     End
 
     It 'loads project config with UTF-8 BOM'
-      printf '\357\273\277PROVIDER="claude"\n' > .gga
-      When call gga config
+      printf '\357\273\277PROVIDER="claude"\n' > .hga
+      When call hga config
       The status should be success
       The output should include "claude"
     End
 
     It 'loads global config from Windows-style APPDATA path in Git Bash'
-      mkdir -p "$TEST_BIN_DIR" "$TEST_HOME/AppData/Roaming/gga"
+      mkdir -p "$TEST_BIN_DIR" "$TEST_HOME/AppData/Roaming/hga"
       cat > "$TEST_BIN_DIR/cygpath" <<'EOF'
 #!/usr/bin/env bash
 if [[ "$1" == "-u" ]]; then
@@ -207,20 +207,20 @@ if [[ "$1" == "-u" ]]; then
 fi
 EOF
       chmod +x "$TEST_BIN_DIR/cygpath"
-      printf 'PROVIDER="claude"\r\n' > "$TEST_HOME/AppData/Roaming/gga/config"
+      printf 'PROVIDER="claude"\r\n' > "$TEST_HOME/AppData/Roaming/hga/config"
 
-      When call env APPDATA='C:\Users\Test\AppData\Roaming' TEST_HOME="$TEST_HOME" PATH="$PATH" "$PROJECT_ROOT/bin/gga" config
+      When call env APPDATA='C:\Users\Test\AppData\Roaming' TEST_HOME="$TEST_HOME" PATH="$PATH" "$PROJECT_ROOT/bin/hga" config
       The status should be success
       The output should include "claude"
     End
 
     It 'shows OpenCode variant and agent when configured'
-      cat > .gga <<'EOF'
+      cat > .hga <<'EOF'
 PROVIDER="opencode"
 OPENCODE_VARIANT="high"
 OPENCODE_AGENT="gga-reviewer"
 EOF
-      When call gga config
+      When call hga config
       The output should include "OPENCODE_VARIANT"
       The output should include "high"
       The output should include "OPENCODE_AGENT"
@@ -228,12 +228,12 @@ EOF
     End
 
     It 'lets GGA-prefixed OpenCode environment variables override config'
-      cat > .gga <<'EOF'
+      cat > .hga <<'EOF'
 PROVIDER="opencode"
 OPENCODE_VARIANT="low"
 OPENCODE_AGENT="default-agent"
 EOF
-      When call env GGA_OPENCODE_VARIANT=max GGA_OPENCODE_AGENT=override-agent "$PROJECT_ROOT/bin/gga" config
+      When call env GGA_OPENCODE_VARIANT=max GGA_OPENCODE_AGENT=override-agent "$PROJECT_ROOT/bin/hga" config
       The output should include "max"
       The output should include "override-agent"
       The output should not include "low"
@@ -241,12 +241,12 @@ EOF
     End
 
     It 'shows rules file status'
-      When call gga config
+      When call hga config
       The output should include "Rules File"
     End
   End
 
-  Describe 'gga install'
+  Describe 'hga install'
     setup() {
       TEMP_DIR=$(mktemp -d)
       cd "$TEMP_DIR"
@@ -262,53 +262,53 @@ EOF
     AfterEach 'cleanup'
 
     It 'creates pre-commit hook'
-      When call gga install
+      When call hga install
       The status should be success
       The output should be present
       The path ".git/hooks/pre-commit" should be file
     End
 
-    It 'hook contains gga run command'
-      gga install > /dev/null
-      The contents of file ".git/hooks/pre-commit" should include "gga run"
+    It 'hook contains hga run command'
+      hga install > /dev/null
+      The contents of file ".git/hooks/pre-commit" should include "hga run"
     End
 
-    It 'resolves sibling lib/gga directory when installed LIB_DIR is stale'
+    It 'resolves sibling lib/hga directory when installed LIB_DIR is stale'
       local install_root
       install_root=$(mktemp -d)
-      mkdir -p "$install_root/bin/lib/gga"
-      cp "$PROJECT_ROOT/bin/gga" "$install_root/bin/gga"
-      cp "$PROJECT_ROOT/lib/providers.sh" "$install_root/bin/lib/gga/providers.sh"
-      cp "$PROJECT_ROOT/lib/cache.sh" "$install_root/bin/lib/gga/cache.sh"
-      cp "$PROJECT_ROOT/lib/pr_mode.sh" "$install_root/bin/lib/gga/pr_mode.sh"
-      sed -i.bak 's|^LIB_DIR=.*|LIB_DIR="/mnt/c/Users/example/bin/lib/gga"|' "$install_root/bin/gga"
-      chmod +x "$install_root/bin/gga"
+      mkdir -p "$install_root/bin/lib/hga"
+      cp "$PROJECT_ROOT/bin/hga" "$install_root/bin/hga"
+      cp "$PROJECT_ROOT/lib/providers.sh" "$install_root/bin/lib/hga/providers.sh"
+      cp "$PROJECT_ROOT/lib/cache.sh" "$install_root/bin/lib/hga/cache.sh"
+      cp "$PROJECT_ROOT/lib/pr_mode.sh" "$install_root/bin/lib/hga/pr_mode.sh"
+      sed -i.bak 's|^LIB_DIR=.*|LIB_DIR="/mnt/c/Users/example/bin/lib/hga"|' "$install_root/bin/hga"
+      chmod +x "$install_root/bin/hga"
 
-      When call "$install_root/bin/gga" version
+      When call "$install_root/bin/hga" version
       The status should be success
-      The output should include "gga v"
+      The output should include "hga v"
       rm -rf "$install_root"
     End
 
     It 'hook is executable'
-      gga install > /dev/null
+      hga install > /dev/null
       The path ".git/hooks/pre-commit" should be executable
     End
 
     It 'fails if not in git repo'
       rm -rf .git
-      When call gga install
+      When call hga install
       The status should be failure
       The output should include "Not a git repository"
     End
   End
 
-  Describe 'gga uninstall'
+  Describe 'hga uninstall'
     setup() {
       TEMP_DIR=$(mktemp -d)
       cd "$TEMP_DIR"
       git init --quiet
-      gga install > /dev/null
+      hga install > /dev/null
     }
 
     cleanup() {
@@ -320,7 +320,7 @@ EOF
     AfterEach 'cleanup'
 
     It 'removes pre-commit hook'
-      When call gga uninstall
+      When call hga uninstall
       The status should be success
       The output should be present
       The path ".git/hooks/pre-commit" should not be exist
@@ -328,19 +328,19 @@ EOF
 
     It 'succeeds if hook does not exist'
       rm .git/hooks/pre-commit
-      When call gga uninstall
+      When call hga uninstall
       The status should be success
       The output should be present
     End
   End
 
-  Describe 'gga cache'
+  Describe 'hga cache'
     setup() {
       TEMP_DIR=$(mktemp -d)
       cd "$TEMP_DIR"
       git init --quiet
       echo "rules" > AGENTS.md
-      echo 'PROVIDER="claude"' > .gga
+      echo 'PROVIDER="claude"' > .hga
     }
 
     cleanup() {
@@ -351,25 +351,25 @@ EOF
     BeforeEach 'setup'
     AfterEach 'cleanup'
 
-    Describe 'gga cache status'
+    Describe 'hga cache status'
       It 'shows cache status'
-        When call gga cache status
+        When call hga cache status
         The status should be success
         The output should include "Cache Status"
       End
     End
 
-    Describe 'gga cache clear'
+    Describe 'hga cache clear'
       It 'clears project cache'
-        When call gga cache clear
+        When call hga cache clear
         The status should be success
         The output should include "Cleared cache"
       End
     End
 
-    Describe 'gga cache clear-all'
+    Describe 'hga cache clear-all'
       It 'clears all cache'
-        When call gga cache clear-all
+        When call hga cache clear-all
         The status should be success
         The output should include "Cleared all cache"
       End
@@ -377,7 +377,7 @@ EOF
 
     Describe 'invalid subcommand'
       It 'fails for unknown cache subcommand'
-        When call gga cache invalid
+        When call hga cache invalid
         The status should be failure
         The output should include "Unknown cache command"
       End
@@ -386,7 +386,7 @@ EOF
 
   Describe 'unknown command'
     It 'fails with error message'
-      When call gga unknown-command
+      When call hga unknown-command
       The status should be failure
       The output should include "Unknown command"
     End
