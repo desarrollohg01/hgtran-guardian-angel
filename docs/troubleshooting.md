@@ -70,7 +70,7 @@ brew install gh
 gh auth login
 
 # 3. Configure GGA
-echo 'PROVIDER="github:gpt-4o"' > .gga
+echo 'PROVIDER="github:gpt-4o"' > .hga
 
 # Available models: https://github.com/marketplace/models
 ```
@@ -83,8 +83,8 @@ If reviews are timing out (exit code 124):
 
 ```bash
 # Increase timeout (default: 300s)
-TIMEOUT="600"          # In .gga config
-GGA_TIMEOUT=600 gga run  # Or via environment variable
+TIMEOUT="600"          # In .hga config
+GGA_TIMEOUT=600 hga run  # Or via environment variable
 
 # Review fewer files at once
 EXCLUDE_PATTERNS="*.min.js,*.bundle.js,dist/*"
@@ -97,14 +97,14 @@ EXCLUDE_PATTERNS="*.min.js,*.bundle.js,dist/*"
 If GGA doesn't trigger when committing from VS Code's Source Control UI:
 
 1. Ensure the hook is installed: `ls -la .git/hooks/pre-commit`
-2. Check that `gga` is in your PATH — VS Code may use a different shell profile
-   - On Windows, check both PowerShell (`where gga`) and Git Bash (`which gga`) inside VS Code.
+2. Check that `hga` is in your PATH — VS Code may use a different shell profile
+   - On Windows, check both PowerShell (`where hga`) and Git Bash (`which hga`) inside VS Code.
 3. Try adding the full path in the hook:
    ```bash
    # .git/hooks/pre-commit
-   /opt/homebrew/bin/gga run || exit 1
+   /opt/homebrew/bin/hga run || exit 1
    ```
-4. On Windows, if PATH still differs, hardcode the executable path in the hook (for example `C:/Users/<you>/.local/bin/gga.exe run || exit 1`).
+4. On Windows, if PATH still differs, hardcode the executable path in the hook (for example `C:/Users/<you>/.local/bin/hga.exe run || exit 1`).
 5. Check the Git output channel (View → Output → Git) for error messages
 
 ---
@@ -132,7 +132,7 @@ If you get "Failed to connect to LM Studio" errors:
 
 ## Oh My Zsh alias conflict
 
-If you see an error like this when running `gga`:
+If you see an error like this when running `hga`:
 
 ```text
 git: 'gui' is not a git command. See 'git --help'.
@@ -140,7 +140,7 @@ git: 'gui' is not a git command. See 'git --help'.
 
 ### What's happening
 
-Oh My Zsh's git plugin defines an alias `gga='git gui citool --amend'`. When you type `gga`, your shell expands it before the GGA binary can run. Git receives `git gui citool --amend <your-command>` and fails before GGA has a chance to show its own error message.
+Oh My Zsh's git plugin defines an alias `hga='git gui citool --amend'`. When you type `hga`, your shell expands it before the GGA binary can run. Git receives `git gui citool --amend <your-command>` and fails before GGA has a chance to show its own error message.
 
 ### How to fix
 
@@ -149,7 +149,7 @@ Oh My Zsh's git plugin defines an alias `gga='git gui citool --amend'`. When you
 Add this to your `~/.zshrc`, **after** the `source $ZSH/oh-my-zsh.sh` line:
 
 ```bash
-unalias gga 2>/dev/null
+unalias hga 2>/dev/null
 ```
 
 Then reload your shell:
@@ -170,16 +170,16 @@ plugins=(git docker node)
 plugins=(docker node)
 ```
 
-> **Note:** This removes **all** git aliases provided by Oh My Zsh, not just `gga`.
+> **Note:** This removes **all** git aliases provided by Oh My Zsh, not just `hga`.
 
 **Option 3: Call the binary path directly**
 
 Use the installed binary path to bypass shell aliases:
 
 ```bash
-/usr/local/bin/gga init
+/usr/local/bin/hga init
 # or, on Homebrew Apple Silicon installs:
-/opt/homebrew/bin/gga init
+/opt/homebrew/bin/hga init
 ```
 
 This works but you have to remember to do it every time.

@@ -7,8 +7,8 @@
 # ============================================================================
 
 Describe 'PR Mode'
-  # We test the functions from bin/gga by sourcing them
-  # Since bin/gga has a main() that runs immediately, we need to
+  # We test the functions from bin/hga by sourcing them
+  # Since bin/hga has a main() that runs immediately, we need to
   # extract the testable functions into lib/ or test indirectly.
   # For now, we test the helper functions that will be in lib/pr_mode.sh
 

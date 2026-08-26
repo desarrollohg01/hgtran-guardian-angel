@@ -8,12 +8,12 @@ Gentleman Guardian Angel works standalone with native git hooks, but you can als
 
 ## Native Git Hook (Default)
 
-This is what `gga install` does automatically:
+This is what `hga install` does automatically:
 
 ```bash
 # .git/hooks/pre-commit
 #!/usr/bin/env bash
-gga run || exit 1
+hga run || exit 1
 ```
 
 ---
@@ -38,7 +38,7 @@ Edit `.husky/pre-commit`:
 #!/usr/bin/env bash
 
 # Run Gentleman Guardian Angel
-gga run || exit 1
+hga run || exit 1
 
 # Your other checks (optional)
 npm run lint
@@ -71,7 +71,7 @@ npm install -D husky lint-staged
 #!/usr/bin/env bash
 
 # AI Review first (uses git staged files internally)
-gga run || exit 1
+hga run || exit 1
 
 # Then lint-staged for formatting
 npx lint-staged
@@ -100,9 +100,9 @@ repos:
   # Gentleman Guardian Angel (runs first)
   - repo: local
     hooks:
-      - id: gga
+      - id: hga
         name: Gentleman Guardian Angel
-        entry: gga run
+        entry: hga run
         language: system
         pass_filenames: false
         stages: [pre-commit]
@@ -137,7 +137,7 @@ pre-commit install
 pre-commit run --all-files
 
 # Run only AI review
-pre-commit run gga
+pre-commit run hga
 ```
 
 ---
@@ -163,7 +163,7 @@ pre-commit:
   parallel: false
   commands:
     ai-review:
-      run: gga run
+      run: hga run
       fail_text: "Gentleman Guardian Angel failed. Fix violations before committing."
 
     lint:
@@ -192,8 +192,8 @@ GGA works seamlessly with VS Code and [Antigravity](https://antigravity.google) 
 # 1. Open your project in VS Code or Antigravity
 # 2. Open the integrated terminal (Ctrl+`)
 # 3. Initialize and install GGA as usual
-gga init
-gga install
+hga init
+hga install
 
 # 4. Make sure your AI provider CLI is available in PATH
 which claude   # or gemini, codex, opencode
@@ -205,8 +205,8 @@ That's it. When you commit via the Source Control panel (`Cmd+Enter` / `Ctrl+Ent
 
 - **Output visibility**: Hook output appears in the "Git" output channel. Open it via View → Output → select "Git" from the dropdown
 - **Bypass when needed**: Use `--no-verify` from the terminal: `git commit --no-verify -m "wip"`
-- **Antigravity users**: Antigravity includes Gemini built-in. Set `PROVIDER="gemini"` in your `.gga` config and ensure the `gemini` CLI is in your PATH. GGA works through git hooks — no IDE-specific configuration needed.
-- **Windows + VS Code**: VS Code may launch Git from a different shell profile than your terminal. Confirm `gga` is resolvable from inside VS Code with `where gga` (PowerShell/CMD) or `which gga` (Git Bash).
+- **Antigravity users**: Antigravity includes Gemini built-in. Set `PROVIDER="gemini"` in your `.hga` config and ensure the `gemini` CLI is in your PATH. GGA works through git hooks — no IDE-specific configuration needed.
+- **Windows + VS Code**: VS Code may launch Git from a different shell profile than your terminal. Confirm `hga` is resolvable from inside VS Code with `where hga` (PowerShell/CMD) or `which hga` (Git Bash).
 
 ---
 
@@ -234,9 +234,9 @@ jobs:
 
       - name: Install Gentleman Guardian Angel
         run: |
-          git clone https://github.com/Gentleman-Programming/gentleman-guardian-angel.git /tmp/gga
-          chmod +x /tmp/gga/bin/gga
-          echo "/tmp/gga/bin" >> $GITHUB_PATH
+          git clone https://github.com/Gentleman-Programming/gentleman-guardian-angel.git /tmp/hga
+          chmod +x /tmp/hga/bin/hga
+          echo "/tmp/hga/bin" >> $GITHUB_PATH
 
       - name: Install Claude CLI
         run: |
@@ -248,27 +248,27 @@ jobs:
       - name: Run AI Review
         run: |
           # Review all files changed in the PR
-          gga run --pr-mode
+          hga run --pr-mode
 
           # Or with diffs only (faster, cheaper)
-          # gga run --pr-mode --diff-only
+          # hga run --pr-mode --diff-only
 ```
 
 ### GitLab CI
 
 ```yaml
 # .gitlab-ci.yml
-gga:
+hga:
   stage: test
   image: ubuntu:latest
   before_script:
     - apt-get update && apt-get install -y git curl
-    - git clone https://github.com/Gentleman-Programming/gentleman-guardian-angel.git /opt/gga
-    - export PATH="/opt/gga/bin:$PATH"
+    - git clone https://github.com/Gentleman-Programming/gentleman-guardian-angel.git /opt/hga
+    - export PATH="/opt/hga/bin:$PATH"
     # Install your provider CLI here
   script:
     - git diff --name-only $CI_MERGE_REQUEST_DIFF_BASE_SHA | xargs git add
-    - gga run
+    - hga run
   only:
     - merge_requests
 ```

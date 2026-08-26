@@ -19,23 +19,23 @@ Describe 'install.sh'
     It 'copies providers.sh to lib directory'
       HOME="$TEMP_DIR" INSTALL_DIR="$FAKE_INSTALL_DIR" \
         bash -c 'echo "y" | bash "$1/install.sh"' _ "$PROJECT_ROOT" 2>/dev/null
-      The path "$TEMP_DIR/.local/share/gga/lib/providers.sh" should be file
+      The path "$TEMP_DIR/.local/share/hga/lib/providers.sh" should be file
     End
 
     It 'copies cache.sh to lib directory'
       HOME="$TEMP_DIR" INSTALL_DIR="$FAKE_INSTALL_DIR" \
         bash -c 'echo "y" | bash "$1/install.sh"' _ "$PROJECT_ROOT" 2>/dev/null
-      The path "$TEMP_DIR/.local/share/gga/lib/cache.sh" should be file
+      The path "$TEMP_DIR/.local/share/hga/lib/cache.sh" should be file
     End
 
     It 'copies pr_mode.sh to lib directory'
       HOME="$TEMP_DIR" INSTALL_DIR="$FAKE_INSTALL_DIR" \
         bash -c 'echo "y" | bash "$1/install.sh"' _ "$PROJECT_ROOT" 2>/dev/null
-      The path "$TEMP_DIR/.local/share/gga/lib/pr_mode.sh" should be file
+      The path "$TEMP_DIR/.local/share/hga/lib/pr_mode.sh" should be file
     End
 
     It 'rewrites only the top-level LIB_DIR assignment'
-      When call env HOME="$TEMP_DIR" GGA_TEST_OS="windows" bash -c 'echo "y" | bash "$1/install.sh" >/dev/null; installed="$HOME/bin/gga"; printf "top_level_assignments=%s\n" "$(grep -c "^LIB_DIR=" "$installed")"; grep -F "if ! LIB_DIR=\$(resolve_lib_dir \"\$LIB_DIR\"); then" "$installed"' _ "$PROJECT_ROOT"
+      When call env HOME="$TEMP_DIR" GGA_TEST_OS="windows" bash -c 'echo "y" | bash "$1/install.sh" >/dev/null; installed="$HOME/bin/hga"; printf "top_level_assignments=%s\n" "$(grep -c "^LIB_DIR=" "$installed")"; grep -F "if ! LIB_DIR=\$(resolve_lib_dir \"\$LIB_DIR\"); then" "$installed"' _ "$PROJECT_ROOT"
       The output should include 'top_level_assignments=1'
       The output should include 'if ! LIB_DIR=$(resolve_lib_dir "$LIB_DIR"); then'
     End
@@ -43,11 +43,11 @@ Describe 'install.sh'
     It 'creates a cmd.exe wrapper on Windows'
       HOME="$TEMP_DIR" GGA_TEST_OS="windows" \
         bash -c 'echo "y" | bash "$1/install.sh"' _ "$PROJECT_ROOT" 2>/dev/null
-      The path "$TEMP_DIR/bin/gga.bat" should be file
-      The contents of file "$TEMP_DIR/bin/gga.bat" should include "where git"
-      The contents of file "$TEMP_DIR/bin/gga.bat" should include "where bash"
-      The contents of file "$TEMP_DIR/bin/gga.bat" should include "bash.exe"
-      The contents of file "$TEMP_DIR/bin/gga.bat" should include "%~dp0gga"
+      The path "$TEMP_DIR/bin/hga.bat" should be file
+      The contents of file "$TEMP_DIR/bin/hga.bat" should include "where git"
+      The contents of file "$TEMP_DIR/bin/hga.bat" should include "where bash"
+      The contents of file "$TEMP_DIR/bin/hga.bat" should include "bash.exe"
+      The contents of file "$TEMP_DIR/bin/hga.bat" should include "%~dp0hga"
     End
   End
 End

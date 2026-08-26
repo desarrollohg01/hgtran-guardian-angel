@@ -15,12 +15,12 @@ Describe 'CI mode (--ci)'
     git commit -m "initial commit" --quiet
     
     # Create config and rules
-    echo 'PROVIDER="claude"' > .gga
+    echo 'PROVIDER="claude"' > .hga
     echo "# Rules" > AGENTS.md
-    git add .gga AGENTS.md
+    git add .hga AGENTS.md
     git commit -m "add config" --quiet
     
-    GGA_BIN="$PROJECT_ROOT/bin/gga"
+    GGA_BIN="$PROJECT_ROOT/bin/hga"
   }
 
   cleanup() {
@@ -53,8 +53,8 @@ Describe 'CI mode (--ci)'
       git commit -m "add files" --quiet
       
       # Update config to only review .ts files
-      echo 'PROVIDER="claude"' > .gga
-      echo 'FILE_PATTERNS="*.ts"' >> .gga
+      echo 'PROVIDER="claude"' > .hga
+      echo 'FILE_PATTERNS="*.ts"' >> .hga
       
       When call "$GGA_BIN" run --ci
       The output should include "file.ts"
@@ -64,8 +64,8 @@ Describe 'CI mode (--ci)'
 
     It 'shows warning when no matching files in last commit'
       # Last commit has AGENTS.md which doesn't match *.ts pattern
-      echo 'PROVIDER="claude"' > .gga
-      echo 'FILE_PATTERNS="*.ts"' >> .gga
+      echo 'PROVIDER="claude"' > .hga
+      echo 'FILE_PATTERNS="*.ts"' >> .hga
       
       When call "$GGA_BIN" run --ci
       The output should include "No matching files changed in last commit"

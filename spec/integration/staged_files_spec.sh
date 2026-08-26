@@ -10,10 +10,10 @@ Describe 'Staged files reading behavior'
     git init --quiet
     git config user.email "test@test.com"
     git config user.name "Test User"
-    GGA_BIN="$PROJECT_ROOT/bin/gga"
+    GGA_BIN="$PROJECT_ROOT/bin/hga"
     
     # Create minimal config
-    cat > .gga << 'EOF'
+    cat > .hga << 'EOF'
 PROVIDER="claude"
 FILE_PATTERNS="*.ts"
 RULES_FILE="AGENTS.md"

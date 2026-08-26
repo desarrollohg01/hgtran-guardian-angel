@@ -39,10 +39,10 @@ body:
       placeholder: |
         ```bash
         # Example of the proposed feature
-        gga run --new-flag value
+        hga run --new-flag value
 
         # Or new command
-        gga new-command [options]
+        hga new-command [options]
         ```
     validations:
       required: true
@@ -58,7 +58,7 @@ body:
         - Providers (Claude, Gemini, Codex, Ollama)
         - Cache System
         - CI Mode
-        - Configuration (.gga file)
+        - Configuration (.hga file)
         - Documentation
         - Other
     validations:

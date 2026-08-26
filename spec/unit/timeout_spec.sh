@@ -87,7 +87,7 @@ Describe 'execute_with_timeout()'
 
     It 'terminates child processes after timeout'
       local marker
-      marker=$(mktemp "${TEMP:-${TMPDIR:-/tmp}}/gga_timeout_marker.XXXXXX")
+      marker=$(mktemp "${TEMP:-${TMPDIR:-/tmp}}/hga_timeout_marker.XXXXXX")
       rm -f "$marker"
 
       When call execute_with_timeout 1 "TestProvider" bash -c 'sleep 3; echo done > "$1"' _ "$marker"
@@ -99,7 +99,7 @@ Describe 'execute_with_timeout()'
 
     It 'kills child processes that ignore TERM'
       local marker
-      marker=$(mktemp "${TEMP:-${TMPDIR:-/tmp}}/gga_timeout_marker.XXXXXX")
+      marker=$(mktemp "${TEMP:-${TMPDIR:-/tmp}}/hga_timeout_marker.XXXXXX")
       rm -f "$marker"
 
       When call execute_with_timeout 1 "TestProvider" bash -c 'trap "" TERM; (trap "" TERM; sleep 3; echo done > "$1") & wait' _ "$marker"

@@ -3,7 +3,7 @@
 # ============================================================================
 # Gentleman Guardian Angel - Uninstaller
 # ============================================================================
-# Removes the gga CLI tool from your system
+# Removes the hga CLI tool from your system
 # ============================================================================
 
 set -e
@@ -34,9 +34,9 @@ echo ""
 
 # Find and remove binary
 LOCATIONS=(
-  "/usr/local/bin/gga"
-  "$HOME/.local/bin/gga"
-  "$HOME/bin/gga"
+  "/usr/local/bin/hga"
+  "$HOME/.local/bin/hga"
+  "$HOME/bin/hga"
 )
 
 FOUND=false
@@ -49,7 +49,7 @@ for loc in "${LOCATIONS[@]}"; do
 done
 
 # Check both possible lib locations
-for lib_dir in "$HOME/.local/share/gga" "$HOME/bin/lib/gga"; do
+for lib_dir in "$HOME/.local/share/hga" "$HOME/bin/lib/hga"; do
   if [[ -d "$lib_dir" ]]; then
     rm -rf "$lib_dir"
     echo -e "${GREEN}✅ Removed: $lib_dir${NC}"
@@ -58,7 +58,7 @@ for lib_dir in "$HOME/.local/share/gga" "$HOME/bin/lib/gga"; do
 done
 
 # Remove global config (optional)
-GLOBAL_CONFIG="$HOME/.config/gga"
+GLOBAL_CONFIG="$HOME/.config/hga"
 if [[ -d "$GLOBAL_CONFIG" ]]; then
   echo ""
   read -p "Remove global config ($GLOBAL_CONFIG)? (y/N): " confirm
@@ -71,10 +71,10 @@ if [[ -d "$GLOBAL_CONFIG" ]]; then
 fi
 
 if [[ "$FOUND" == false ]]; then
-  echo -e "${YELLOW}⚠️  gga was not found on this system${NC}"
+  echo -e "${YELLOW}⚠️  hga was not found on this system${NC}"
 fi
 
 echo ""
-echo -e "${BOLD}Note:${NC} Project-specific configs (.gga) and git hooks"
+echo -e "${BOLD}Note:${NC} Project-specific configs (.hga) and git hooks"
 echo "      were not removed. Remove them manually if needed."
 echo ""

@@ -1,8 +1,8 @@
 # shellcheck shell=bash
 
 Describe 'STATUS parsing (Issue #18)'
-  # Exercise the production parser from bin/gga without running main().
-  eval "$(awk '/^parse_review_status\(\)/,/^}/' "$PROJECT_ROOT/bin/gga")"
+  # Exercise the production parser from bin/hga without running main().
+  eval "$(awk '/^parse_review_status\(\)/,/^}/' "$PROJECT_ROOT/bin/hga")"
 
   parse_status() {
     parse_review_status "$@"

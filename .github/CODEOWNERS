@@ -12,5 +12,5 @@
 
 # Critical files - extra attention
 /.github/ @alanbuscaglia
-/bin/gga @alanbuscaglia
+/bin/hga @alanbuscaglia
 /lib/ @alanbuscaglia

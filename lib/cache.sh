@@ -7,7 +7,7 @@
 # Cache invalidates when:
 #   - File content changes (hash)
 #   - Rules file (AGENTS.md) changes
-#   - Config file (.gga) changes
+#   - Config file (.hga) changes
 # ============================================================================
 
 normalize_bash_path() {
@@ -25,11 +25,11 @@ normalize_bash_path() {
 }
 
 if [[ -n "${LOCALAPPDATA:-}" ]]; then
-  CACHE_DIR="$(normalize_bash_path "$LOCALAPPDATA")/gga/cache"
+  CACHE_DIR="$(normalize_bash_path "$LOCALAPPDATA")/hga/cache"
 elif [[ -n "${XDG_CACHE_HOME:-}" ]]; then
-  CACHE_DIR="$(normalize_bash_path "$XDG_CACHE_HOME")/gga"
+  CACHE_DIR="$(normalize_bash_path "$XDG_CACHE_HOME")/hga"
 else
-  CACHE_DIR="$HOME/.cache/gga"
+  CACHE_DIR="$HOME/.cache/hga"
 fi
 
 # ============================================================================
